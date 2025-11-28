@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5">
+
+    <!-- Top Toolbar -->
+    <LinearLayout
+        android:id="@+id/topToolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:background="#FFFFFF"
+        android:elevation="4dp"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <!-- Title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="Drawing App"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#333333"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Color Palette -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btnRed"
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:layout_margin="4dp"
+                android:background="@drawable/color_button_red"
+                android:contentDescription="Red Color"
+                android:scaleType="fitCenter" />
+
+            <ImageButton
+                android:id="@+id/btnBlue"
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:layout_margin="4dp"
+                android:background="@drawable/color_button_blue"
+                android:contentDescription="Blue Color"
+                android:scaleType="fitCenter" />
+
+            <ImageButton
+                android:id="@+id/btnGreen"
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:layout_margin="4dp"
+                android:background="@drawable/color_button_green"
+                android:contentDescription="Green Color"
+                android:scaleType="fitCenter" />
+
+            <ImageButton
+                android:id="@+id/btnYellow"
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:layout_margin="4dp"
+                android:background="@drawable/color_button_yellow"
+                android:contentDescription="Yellow Color"
+                android:scaleType="fitCenter" />
+
+            <ImageButton
+                android:id="@+id/btnBlack"
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:layout_margin="4dp"
+                android:background="@drawable/color_button_black"
+                android:contentDescription="Black Color"
+                android:scaleType="fitCenter" />
+
+            <ImageButton
+                android:id="@+id/btnWhite"
+                android:layout_width="45dp"
+                android:layout_height="45dp"
+                android:layout_margin="4dp"
+                android:background="@drawable/color_button_white"
+                android:contentDescription="White Color"
+                android:scaleType="fitCenter" />
+
+        </LinearLayout>
+
+        <!-- Brush Size Control -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Brush Size:"
+                android:textSize="14sp"
+                android:textColor="#666666"
+                android:layout_marginEnd="8dp" />
+
+            <SeekBar
+                android:id="@+id/seekBarBrushSize"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:max="100"
+                android:progress="20" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Drawing Canvas -->
+    <com.example.drawingapp.DrawingView
+        android:id="@+id/drawingView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/bottomToolbar"
+        android:layout_below="@id/topToolbar"
+        android:layout_margin="8dp"
+        android:background="#FFFFFF"
+        android:elevation="2dp" />
+
+    <!-- Bottom Toolbar -->
+    <LinearLayout
+        android:id="@+id/bottomToolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:background="#FFFFFF"
+        android:elevation="4dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:padding="16dp">
+
+        <ImageButton
+            android:id="@+id/btnEraser"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:layout_margin="8dp"
+            android:background="@drawable/tool_button_bg"
+            android:contentDescription="Eraser"
+            android:padding="12dp"
+            android:src="@drawable/ic_eraser"
+            android:scaleType="fitCenter" />
+
+        <ImageButton
+            android:id="@+id/btnClear"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:layout_margin="8dp"
+            android:background="@drawable/tool_button_bg"
+            android:contentDescription="Clear Canvas"
+            android:padding="12dp"
+            android:src="@drawable/ic_delete"
+            android:scaleType="fitCenter" />
+
+    </LinearLayout>
+
+</RelativeLayout>
